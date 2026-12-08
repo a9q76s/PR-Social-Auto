@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>PR Social Auto | لوحة التحكم</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--panel2:#19283d;--line:#26374d;--text:#edf4ff;--muted:#9fb0c6;--accent:#61d6b3;--danger:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#18314a 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#06251e;font-weight:800}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#49252d;color:#ffd9dd}.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#61d6b3,#55a9e9);display:grid;place-items:center;color:#071c25;font-weight:1000;font-size:20px}.muted{color:var(--muted)}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 14px}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.card,.panel{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:18px;padding:18px}.metric{font-size:25px;font-weight:850;margin-top:8px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{display:grid;gap:7px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0b1524;color:var(--text);outline:none}textarea{min-height:90px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{padding:8px 12px;border-radius:20px;background:#233449;color:#bcebdc;font-size:12px}.notice{border:1px solid #725c31;background:#30291c;color:#ffe3a5;padding:13px;border-radius:13px;margin:14px 0;font-size:13px;line-height:1.7}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#091321;border:1px solid var(--line);padding:12px;border-radius:12px;color:#c4d5e9;max-height:220px;overflow:auto;font-size:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.hidden{display:none!important}.login{max-width:440px;margin:8vh auto}.footer{margin:22px 0;text-align:center;color:var(--muted);font-size:12px}@media(max-width:760px){.wrap{padding:14px}.top{align-items:flex-start}.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.metric{font-size:21px}}@media(max-width:420px){.grid{grid-template-columns:1fr}.top{flex-direction:column}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">PR</div><div><h1>PR Social Auto</h1><div class="muted small">لوحة إدارة الحسابات والخدمات</div></div></div><span id="connection" class="status">غير متصل</span></header>
+<section id="login" class="panel login"><h2>تسجيل الدخول إلى لوحة التحكم</h2><p class="muted small">أدخل ADMIN_SECRET الذي أعددته في Render. لا تضع مفتاح PR.SOCIAL API هنا.</p><div class="field"><label for="secret">رمز إدارة الموقع</label><input id="secret" type="password" autocomplete="current-password" placeholder="ADMIN_SECRET"></div><button id="loginBtn">دخول</button><p id="loginError" class="small" style="color:var(--danger)"></p></section>
+<section id="dashboard" class="hidden">
+<div class="notice">تنبيه: هذه النسخة تدير الحسابات وتعرض الخدمات والحدود. تنفيذ المهام والإبلاغ عن إنجازها غير مفعّل بعد؛ لن يتم احتساب أي مهمة مكتملة تلقائيًا أو إرسال تقرير غير متحقق منه.</div>
+<div class="grid"><article class="card"><div class="muted small">حالة الاتصال</div><div id="apiState" class="metric">—</div></article><article class="card"><div class="muted small">الحد اليومي المستهدف</div><div class="metric">1,000</div><div class="muted small">لكل الحسابات مجتمعة</div></article><article class="card"><div class="muted small">محرك تنفيذ المهام</div><div id="engineState" class="metric" style="font-size:18px">غير مفعّل</div></article></div>
+<div class="layout">
+<section class="panel"><h2>إضافة حسابات اجتماعية</h2><div class="field"><label for="platform">المنصة (اختر slug كما يظهر في الخدمات)</label><select id="platform"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="youtube">YouTube</option><option value="twitter">X / Twitter</option><option value="telegram">Telegram</option></select></div><div class="field"><label for="usernames">أسماء المستخدمين — اسم في كل سطر</label><textarea id="usernames" placeholder="username_one&#10;@username_two"></textarea></div><div class="actions"><button id="addBtn">ربط الحسابات</button><button class="secondary" id="refreshBtn">تحديث البيانات</button></div><p class="muted small">يمكن إرسال حتى 1000 اسم في الطلب الواحد، حسب صلاحيات مفتاحك وحد الحسابات المسموح به.</p><div id="addResult" class="result hidden"></div></section>
+<section class="panel"><h2>الخدمات المتاحة</h2><p class="muted small">يتم جلب القائمة مباشرة من PR.SOCIAL.</p><button class="secondary" id="servicesBtn">تحميل الخدمات</button><div id="servicesResult" class="result" style="margin-top:12px">لم يتم التحميل بعد.</div></section>
+</div>
+<section class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2>الحسابات المرتبطة</h2><button class="secondary" id="accountsBtn">تحديث الحسابات</button></div><div id="accountsResult" class="tablewrap muted small">اضغط «تحديث الحسابات» لعرض الحسابات.</div></section>
+<section class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2>حدود حسابات Instagram</h2><button class="secondary" id="limitsBtn">عرض الحدود</button></div><div id="limitsResult" class="result">لم يتم التحميل بعد.</div></section>
+<div class="actions"><button class="secondary" id="logoutBtn">تسجيل الخروج</button></div>
+</section><footer class="footer">PR Social Auto · لا تشارك رموز الدخول أو مفاتيح API مع أي شخص.</footer></main>
+<script>
+let adminSecret = "";
+const $ = id => document.getElementById(id);
+function showResult(id, data){$(id).classList.remove("hidden");$(id).textContent=typeof data==="string"?data:JSON.stringify(data,null,2)}
+async function api(path, options={}){
+ const response=await fetch(path,{...options,headers:{"content-type":"application/json","x-admin-secret":adminSecret,...(options.headers||{})}});
+ const data=await response.json().catch(()=>({error:"تعذر قراءة استجابة الخادم"}));
+ if(!response.ok||data.error) throw new Error(data.error||("HTTP "+response.status));
+ return data;
+}
+function extractArray(data, keys){for(const key of keys)if(Array.isArray(data?.[key]))return data[key];if(Array.isArray(data))return data;return []}
+function renderTable(container,data,keys){
+ const rows=extractArray(data,keys); if(!rows.length){$(container).textContent=JSON.stringify(data,null,2);return}
+ const cols=["platform","username","status","check_status","tasks_completed","followers","posts"];
+ const used=cols.filter(c=>rows.some(r=>r[c]!==undefined));
+ const table=document.createElement("table"), head=document.createElement("thead"), body=document.createElement("tbody");
+ head.innerHTML="<tr>"+used.map(c=>"<th>"+c+"</th>").join("")+"</tr>";
+ rows.forEach(r=>{const tr=document.createElement("tr");used.forEach(c=>{const td=document.createElement("td");td.textContent=String(r[c]??"—");tr.appendChild(td)});body.appendChild(tr)});
+ table.append(head,body);$(container).replaceChildren(table);
+}
+async function loadStatus(){const s=await api("/api/status");$("apiState").textContent=s.tokenConfigured?"متصل بالمفتاح":"المفتاح غير مضبوط";$("engineState").textContent="غير مفعّل";$("connection").textContent="تم تسجيل الدخول";}
+async function loadAccounts(){const d=await api("/api/accounts?limit=100");renderTable("accountsResult",d,["accounts","data","results"])}
+async function loadServices(){const d=await api("/api/services");showResult("servicesResult",d)}
+async function loadLimits(){const d=await api("/api/accounts/limits");showResult("limitsResult",d)}
+$("loginBtn").onclick=async()=>{adminSecret=$("secret").value.trim();if(!adminSecret){$("loginError").textContent="أدخل رمز الإدارة.";return}try{await loadStatus();$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await Promise.allSettled([loadAccounts(),loadServices()]);}catch(e){adminSecret="";$("loginError").textContent="فشل الدخول: "+e.message;$("connection").textContent="غير متصل"}};
+$("addBtn").onclick=async()=>{const usernames=$("usernames").value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);if(!usernames.length){showResult("addResult","أدخل اسم مستخدم واحدًا على الأقل.");return}if(!confirm("هل تريد ربط "+usernames.length+" حسابًا على منصة "+$("platform").value+"؟"))return;try{const d=await api("/api/accounts/add",{method:"POST",body:JSON.stringify({platform:$("platform").value,usernames})});showResult("addResult",d);await loadAccounts()}catch(e){showResult("addResult","خطأ: "+e.message)}};
+$("refreshBtn").onclick=async()=>{try{await Promise.all([loadStatus(),loadAccounts(),loadServices()])}catch(e){alert(e.message)}};
+$("accountsBtn").onclick=()=>loadAccounts().catch(e=>alert(e.message));$("servicesBtn").onclick=()=>loadServices().catch(e=>showResult("servicesResult","خطأ: "+e.message));$("limitsBtn").onclick=()=>loadLimits().catch(e=>showResult("limitsResult","خطأ: "+e.message));
+$("logoutBtn").onclick=()=>{adminSecret="";$("secret").value="";$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");$("connection").textContent="تم تسجيل الخروج"};
+</script></body></html>
