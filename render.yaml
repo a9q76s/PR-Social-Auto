@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: pr-social-instagram-manager
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: ADMIN_SECRET
+        sync: false
+      - key: PR_SOCIAL_API_TOKEN
+        sync: false
+      - key: PR_SOCIAL_BASE_URL
+        value: https://api.pr.social/api/v1
+      - key: POLL_INTERVAL_SECONDS
+        value: "120"
+      - key: DAILY_TASK_DISPLAY_LIMIT
+        value: "1000"
